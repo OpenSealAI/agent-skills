@@ -7,6 +7,10 @@ Plugins Directory shared by ChatGPT and Codex.
 
 - Use `.codex-plugin/plugin.json` as the native plugin manifest.
 - Include `skills/` and the root `.mcp.json` in the submitted package.
+- In the uploaded ZIP only, set `name` in `.codex-plugin/plugin.json` to the listing's
+  package name (`app-6a8e87586b6c8191ba6a208f2eb93512`). The console refuses any other
+  name; the repository keeps `socialseal-agent-skills` for Codex installs.
+- Include `assets/` too: `interface.logo` and `interface.composerIcon` point at it.
 - Keep `.claude-plugin/` for Claude and legacy-compatible marketplace installs.
 - Run the repository checks from the `ci-tooling` branch (see its README) and the
   Codex plugin validator before packaging.
