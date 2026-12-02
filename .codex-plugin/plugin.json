@@ -20,7 +20,6 @@
     "Instagram Reels",
     "YouTube Shorts",
     "Xiaohongshu",
-    "XiaoHongShu",
     "小红书",
     "RedNote",
     "Douyin",
@@ -34,18 +33,17 @@
     "discoverability",
     "share of voice",
     "growth audit",
-    "growth strategy",
     "growth planning",
     "AI answers"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
-    "displayName": "SocialSeal — Social Search & Video",
-    "shortDescription": "Plan social video from social-search demand.",
-    "longDescription": "Find what audiences search for across TikTok, Instagram, Xiaohongshu/RedNote, Douyin, YouTube Shorts and AI answers. Run a growth audit of where your buyers search and what they're told today, plan organic experiments, identify content gaps and competitor patterns, then turn the evidence into short-form video concepts, creator and UGC briefs, social plans, and discoverability reporting.",
+    "displayName": "SocialSeal",
+    "shortDescription": "Video research & creator stats",
+    "longDescription": "SocialSeal helps brands and marketers win new customers through social video. Use its social media data and research tools to understand your market and plan content.\nSearch videos on TikTok, Instagram, YouTube, Douyin and Xiaohongshu (RedNote). Explore audience demand and keyword opportunities by market and language to inform social SEO. Check your brand's search visibility and compare competitors, with share-of-voice tracking over time.\nRun a growth audit of where your buyers search and what they're told today, including in AI answers, then plan organic experiments.\nFind relevant creators for influencer marketing. Evaluate Instagram profiles using recent posts and engagement metrics, or analyse a video link for hooks and creative ideas. Develop content strategies and creator briefs grounded in your research. Monitor supported accounts and searches, then export findings for reports.\nStart with a brand, a research question, a video URL or a TikTok/Instagram handle.",
     "developerName": "SocialSeal",
-    "category": "Marketing",
+    "category": "Business & Operations",
     "capabilities": [
       "Read",
       "Write"
@@ -57,6 +55,9 @@
       "Find what people search for on TikTok, Instagram, RedNote, and Douyin, then show the content gaps.",
       "Turn social-search demand into a short-form video and carousel plan.",
       "Benchmark competitor videos and draft a creator or UGC brief."
-    ]
+    ],
+    "supportURL": "https://app.socialseal.co/docs/mcp-connector",
+    "logo": "./assets/socialseal-logo.png",
+    "composerIcon": "./assets/socialseal-logo.png"
   }
 }
