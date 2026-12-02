@@ -9,6 +9,7 @@ jobs:
       # directory refuses scripts in the plugin from unverified organisations.
       - uses: actions/checkout@v4
         with:
+          repository: OpenSealAI/agent-skills
           ref: ci-tooling
           path: .ci-tooling
       - run: |
