@@ -1,7 +1,7 @@
 {
   "name": "socialseal",
-  "description": "Social video research and creator analytics. Connect SocialSeal to research social search, inspect creator profiles and posts, and evaluate brand fit with source evidence.",
-  "version": "0.8.2",
+  "description": "Find where your buyers search and what they're told today across TikTok, Instagram, YouTube, Xiaohongshu/RedNote, Douyin and AI answers, then run a growth audit, plan organic experiments, and brief short-form videos and creators.",
+  "version": "0.10.0",
   "author": {
     "name": "SocialSeal"
   },
@@ -19,7 +19,18 @@
     "Instagram",
     "Xiaohongshu",
     "RedNote",
-    "Douyin"
+    "Douyin",
+    "short-form video",
+    "YouTube Shorts",
+    "creator content",
+    "content strategy",
+    "content planning",
+    "discoverability",
+    "share of voice",
+    "growth audit",
+    "growth strategy",
+    "growth planning",
+    "AI answers"
   ],
   "mcpServers": ".mcp.json"
 }
