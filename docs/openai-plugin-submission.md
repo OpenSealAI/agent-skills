@@ -8,8 +8,8 @@ Plugins Directory shared by ChatGPT and Codex.
 - Use `.codex-plugin/plugin.json` as the native plugin manifest.
 - Include `skills/` and the root `.mcp.json` in the submitted package.
 - Keep `.claude-plugin/` for Claude and legacy-compatible marketplace installs.
-- Run `python scripts/validate_public_repo.py` and the Codex plugin validator
-  before packaging.
+- Run the repository checks from the `ci-tooling` branch (see its README) and the
+  Codex plugin validator before packaging.
 
 ## Submission type
 
