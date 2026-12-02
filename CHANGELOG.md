@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- ChatGPT/Codex and Cursor manifests move to 0.10.0 with the Claude plugin: their descriptions and keywords now cover the growth audit and growth planning skills and AI answers. The ChatGPT/Codex package previously shipped at 0.8.2 and the Cursor manifest still described only creator analytics.
 - Claude directory: move the Python checks (`scripts/`, `tests/test_*.py`) to the `ci-tooling` branch, which CI checks out. The directory refuses scripts in plugins from unverified organisations, and that refusal had held every version since 0.9.0. Plugin version unchanged.
 - Cite a public URL for every video, creator or competitor claim (agent-skills#9): the shared data contract gains "Public links for every example" (link beside each claim, one link per example-table row, `source: workspace data, no public link` when the data has no URL). The orchestrator, evidence reference, competitor analysis, reference video analysis, performance readout, opportunity analysis, management reporting, creator discovery and creator evaluation skills, and the measurement readout template, apply it. Plugin version unchanged; the release PR sets it.
 

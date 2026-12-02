@@ -1,7 +1,7 @@
 {
   "name": "socialseal-agent-skills",
-  "version": "0.8.2",
-  "description": "Turn TikTok, Instagram, Xiaohongshu/RedNote, Douyin, and social-search demand into short-form video ideas, creator briefs, content plans, and discoverability insights.",
+  "version": "0.10.0",
+  "description": "Turn TikTok, Instagram, Xiaohongshu/RedNote, Douyin, YouTube and AI-answer search demand into a growth audit and plan, short-form video ideas, creator briefs, content plans, and discoverability insights.",
   "author": {
     "name": "SocialSeal contributors",
     "url": "https://socialseal.co"
@@ -32,14 +32,18 @@
     "competitor analysis",
     "social listening",
     "discoverability",
-    "share of voice"
+    "share of voice",
+    "growth audit",
+    "growth strategy",
+    "growth planning",
+    "AI answers"
   ],
   "skills": "./skills/",
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "SocialSeal — Social Search & Video",
     "shortDescription": "Plan social video from social-search demand.",
-    "longDescription": "Find what audiences search for across TikTok, Instagram, Xiaohongshu/RedNote, Douyin, YouTube Shorts, and other social platforms. Identify content gaps and competitor patterns, then turn the evidence into short-form video concepts, creator and UGC briefs, social plans, and discoverability reporting.",
+    "longDescription": "Find what audiences search for across TikTok, Instagram, Xiaohongshu/RedNote, Douyin, YouTube Shorts and AI answers. Run a growth audit of where your buyers search and what they're told today, plan organic experiments, identify content gaps and competitor patterns, then turn the evidence into short-form video concepts, creator and UGC briefs, social plans, and discoverability reporting.",
     "developerName": "SocialSeal",
     "category": "Marketing",
     "capabilities": [
