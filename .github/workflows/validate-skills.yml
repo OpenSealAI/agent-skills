@@ -5,6 +5,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      # The Python checks live on the ci-tooling branch: the Claude plugin
+      # directory refuses scripts in the plugin from unverified organisations.
+      - uses: actions/checkout@v4
+        with:
+          ref: ci-tooling
+          path: .ci-tooling
+      - run: |
+          cp -R .ci-tooling/scripts .ci-tooling/tests .
+          rm -rf .ci-tooling
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
