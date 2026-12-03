@@ -68,7 +68,6 @@ trigger_expectations = {
     "socialseal-content-adjustment-recommendations": ["what to change next", "not surfacing"],
     "socialseal-management-reporting": ["executive", "senior-stakeholder summary"],
     "socialseal-follow-up-planning": ["turn a socialseal meeting", "owners/due dates"],
-    "creator-vet": ["vetting a shortlist", "buyer searches"],
 }
 for p in root.rglob('*'):
     if p.is_file() and p.suffix.lower() in {'.md','.py','.json','.yaml','.yml','.csv','.txt'}:
@@ -129,7 +128,7 @@ for resource_type in ("references", "templates"):
         if not canonical.is_file() or bundled.read_bytes() != canonical.read_bytes():
             errors.append(f"{bundled.relative_to(root)}: differs from canonical {resource_type} resource")
 
-expected=25
+expected=24
 found=len(list(root.glob('skills/*/SKILL.md')))
 if found != expected:
     errors.append(f'expected {expected} skills, found {found}')
