@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Move `creator-vet` to its own repository, [OpenSealAI/creator-vet](https://github.com/OpenSealAI/creator-vet). The Claude directory refused the plugin version that added it (aaf63ab) under its policy on scoring or ranking a named person for a decision about them, and it scans every file in this repository. The full MIT `LICENSE` text from that commit stays. Plugin version unchanged.
 - ChatGPT/Codex manifest: listing fields the OpenAI console requires and the live listing uses (name SocialSeal, subtitle, category Business & Operations, support URL, logo and composer icon, 25 keywords). Upload it with `name` set to the listing's package name (`app-6a8e…`).
 - ChatGPT/Codex and Cursor manifests move to 0.10.0 with the Claude plugin: their descriptions and keywords now cover the growth audit and growth planning skills and AI answers. The ChatGPT/Codex package previously shipped at 0.8.2 and the Cursor manifest still described only creator analytics.
 - Claude directory: move the Python checks (`scripts/`, `tests/test_*.py`) to the `ci-tooling` branch, which CI checks out. The directory refuses scripts in plugins from unverified organisations, and that refusal had held every version since 0.9.0. Plugin version unchanged.
