@@ -39,9 +39,11 @@ Read `references/evidence-and-confidence.md` before interpreting results, `refer
 ## Start: read saved state
 
 1. `socialseal_get_current_workspace`, then `socialseal_get_brand_strategy`.
-2. `socialseal_get_core_workspace_notes`, looking for the notes with keys `growth/audience-map`, `growth/plan` and `growth/routine`. If one is missing from the core notes, look it up by key with `socialseal_search_workspace_notes` before concluding it doesn't exist.
+2. `socialseal_get_core_workspace_notes`, looking for the notes with keys `growth/audience-map`, `growth/plan` and `growth/routine`, and for saved segments (`segments/` keys). If one is missing from the core notes, look it up by key with `socialseal_search_workspace_notes` before concluding it doesn't exist.
 
 The plan needs three facts from the audit: the growth objective as a number and a date, how many videos a week the team can make, and where each own account posts from. If the audience map doesn't hold them, ask the user for them before designing experiments.
+
+Each experiment and brief names the segment it is written for, chosen and labelled by "Save and reuse target segments" in `references/creative-production-gates.md`. The audience map's niches count as saved segments beside any `segments/` notes and the Strategy's `targetAudiences`, so a segment saved after the audit can be used, with its real source: `Writing for: <segment> (source: user request, audience map, workspace note or Strategy)`. A segment found later in a conversation is saved by the same rule.
 
 Then:
 

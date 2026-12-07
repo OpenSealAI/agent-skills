@@ -48,6 +48,52 @@ If evidence or an essential asset is missing, present choices: change the concep
 source rights-cleared material, capture/reshoot, generate a clearly labeled draft
 reference, or pause that deliverable. Do not paper over the gap.
 
+## Save and reuse target segments
+
+A segment found in one conversation (an under-served buyer, a niche rivals overlook,
+a persona confirmed from search behaviour) should steer the next conversation's
+briefs, concepts and plans. The workspace holds it between conversations.
+
+**Save.** Finish the desk research first, then name the segment in one line: who
+they are, the job or worry behind their searches, and the evidence it rests on. Offer
+to save it with a single confirmation.
+
+- Steers all of the brand's content: add it to `targetAudiences` in the Strategy.
+  Read `socialseal_get_brand_strategy` first. If it reports a `pendingDraft`, do not
+  propose another draft: a new one built from the published Strategy would hide that
+  draft's unpublished changes. Save the segment as a workspace note instead (below),
+  with scope `brand`, and tell the user it can join the Strategy once the waiting draft
+  is reviewed. With no pending draft, copy the published Strategy, add the segment, and
+  save the complete result as a draft with `socialseal_propose_brand_strategy`
+  (`expectedBaseRevisionId` is the revision you read, or `null` when none exists).
+  Publish with `socialseal_publish_brand_strategy` once the user approves.
+- Steers one campaign or is still a hypothesis: save a workspace note with
+  `socialseal_create_workspace_note` (`type: "fact"` or `"decision"`, `key:
+  "segments/<segment-slug>"`, `pinnedToCore: true`). Keep it to the segment, the job,
+  the evidence, the date, its **scope** (`brand`, or the campaign it belongs to with
+  any dates the user gave) and its **status** (`hypothesis` or `confirmed`). Revise it
+  with `socialseal_update_workspace_note`.
+
+**Read before choosing who to write for.** Before a brief, concept set, creator brief
+or plan slot picks its audience, read `socialseal_get_brand_strategy`
+(`targetAudiences`, `excludedAudiences`), `socialseal_get_core_workspace_notes`, and
+`socialseal_search_workspace_notes` for the topic's audience terms and `segments/`
+keys. Choose in this order: the segment the user named, a saved segment that fits the
+topic and whose scope covers this work, then the Strategy's primary audience. A
+campaign segment applies only to that campaign, and only while it runs; a note with no
+scope counts as a campaign segment. With several saved segments, use the best fit and
+list the others as alternatives.
+
+**Say which segment.** Open the output with `Writing for: <segment> (source: user
+request, audience map, workspace note, Strategy, or assumption)`, adding `(hypothesis)`
+when its status is not confirmed, and carry the same line into the brief's
+`brandContext.notes`. When the segment matches an excluded audience or contradicts a
+Strategy rule, flag it and propose a version that passes. With none saved, state the
+audience assumption in the same line, with source `assumption`. Without the connector
+(file mode), take the segment from the user's request or the supplied brand context,
+and say in the same line that the Strategy and workspace notes were not read. An edit
+to an existing brief, concept or plan keeps the audience it was written for.
+
 ## Use precise delivery states
 
 - **Plan:** priorities and intended work; no production artifact.
