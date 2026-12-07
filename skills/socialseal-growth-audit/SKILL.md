@@ -51,7 +51,7 @@ For a single keyword check, a supplied video, a named creator or a read of exist
 2. `socialseal_get_brand_strategy`. `state=missing` or `state=no_brand` is normal here.
 3. `socialseal_get_core_workspace_notes`. If a note with key `growth/audience-map` exists, compare its scope and growth objective with what the user is asking for. If they match, the audit has been started: read it, say what is done, and continue from the first unfinished step. If the user asks about a new market, segment or objective, run the audit for that scope and add it to the same map. If the core notes don't show it, look it up by key with `socialseal_search_workspace_notes` before starting afresh.
 
-`setup.onboarding` in the workspace read holds what the user already answered when they signed up: `brand` (website, main handle and competitor names), `platforms`, `markets`, `objective` and `role`. Any of them can be null. They are the user's own answers: start the research from them, and do not ask for them again.
+`setup.onboarding` in the workspace read holds what the user already answered when they signed up: `brand` (website, main handle and competitor names), `platforms`, `markets`, `objective` and `role`. Any of them can be null, and another member may have given them. Use them to fill gaps and do not ask for them again; the current conversation, a published Strategy and newer confirmed notes take priority over them.
 
 Pinned notes that contradict a published Strategy, or that a newer note replaces, mislead every later session. List them in the diagnostic and propose updating or unpinning each.
 
@@ -59,8 +59,8 @@ Pinned notes that contradict a published Strategy, or that a newer note replaces
 
 Do the desk research before asking the user anything. Sources, in order of weight:
 
-1. What the user has said or shared in this conversation, and their saved onboarding answers.
-2. What the workspace already holds: notes, the existing Strategy, earlier research.
+1. What the user has said or shared in this conversation.
+2. What the workspace already holds: notes, the existing Strategy, earlier research, then the saved onboarding answers.
 3. Public sources: the brand's website, pricing and product pages, help centre, announcements and social accounts.
 
 Public pages often lag behind the business. Where they disagree with the user or the workspace, keep the more recent source and list the difference in the diagnostic for the user to settle.
@@ -80,7 +80,7 @@ Mark each line as found (with its source) or inferred.
 
 Show the diagnostic and ask the user to correct it. Show the saved onboarding answers in it as the user's, so they can change them, rather than asking for them again. Then ask only what research cannot answer:
 
-- **Their north star metric or growth objectives:** what they are trying to move, by how much, and by when. Ask for a number; a target without one can't be judged later. A saved `objective` names the goals the user picked, without a number: build on it and ask only for the number and the date.
+- **Their north star metric or growth objectives:** what they are trying to move, by how much, and by when. Ask for a number; a target without one can't be judged later. A saved `objective` can hold selected goals or free text. Reuse any metric, target and date it states, clarify a goal it leaves undefined (such as "Something else"), and ask only for what is still missing.
 - **What they can produce:** how many videos a week, and who posts them.
 - **Where their accounts post from:** the handle or URL of each own account the research did not find, and the country the TikTok account and the person posting are in. TikTok shows posts to people near where they are posted from.
 - **Anything the diagnostic got wrong or missed,** especially the edge and the excluded audiences.
