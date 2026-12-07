@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Growth audit: read the answers the user gave when signing up to the app (`setup.onboarding` in `socialseal_get_current_workspace`: brand website, handle and competitors, platforms, markets, goals and role; SOC-1373). The research starts from them, the diagnostic shows them for the user to correct, and the audit no longer asks for them again. Saved answers fill gaps behind the conversation, a published Strategy and newer notes; the audit reuses any target stated in the saved objective and asks only for what is missing. Plugin version unchanged.
 - Move `creator-vet` to its own repository, [OpenSealAI/creator-vet](https://github.com/OpenSealAI/creator-vet). The Claude directory refused the plugin version that added it (aaf63ab) under its policy on scoring or ranking a named person for a decision about them, and it scans every file in this repository. The full MIT `LICENSE` text from that commit stays. Plugin version unchanged.
 - ChatGPT/Codex manifest: listing fields the OpenAI console requires and the live listing uses (name SocialSeal, subtitle, category Business & Operations, support URL, logo and composer icon, 25 keywords). Upload it with `name` set to the listing's package name (`app-6a8e…`).
 - ChatGPT/Codex and Cursor manifests move to 0.10.0 with the Claude plugin: their descriptions and keywords now cover the growth audit and growth planning skills and AI answers. The ChatGPT/Codex package previously shipped at 0.8.2 and the Cursor manifest still described only creator analytics.
