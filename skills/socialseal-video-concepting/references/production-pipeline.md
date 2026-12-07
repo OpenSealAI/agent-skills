@@ -112,12 +112,13 @@ Without a usable Study the brief tools start and charge nothing. They return:
 
 Both brief tools take `quoteOnly: true`, which returns the price and starts nothing.
 
-1. Generate one `idempotencyKey` per intended brief and keep it through the quote, the run, retries and any upgrade.
-2. Check the workspace balance (`socialseal_get_workspace_balance`) and scope the number of briefs to the credits available.
-3. Quote: call `socialseal_generate_brief` (or `socialseal_start_brief_run`) with the Study's `studyContext` and `quoteOnly: true`.
+1. Generate one `idempotencyKey` per intended brief and keep it through the quote, the run and any upgrade.
+2. Quote: call `socialseal_generate_brief` (or `socialseal_start_brief_run`) with the Study's `studyContext` and `quoteOnly: true`.
+3. A brief from an existing Study is quoted at 0 credits: make every brief the user asked for. Check the balance (`socialseal_get_workspace_balance`) and scope the briefs to it only when a quote shows a price.
 4. Run: resend the same call with the same `idempotencyKey` and without `quoteOnly`. Omit `maxCostUsd`; the credit quote is the price.
-5. Poll `socialseal_get_brief_run` with the returned `runId` (or `jobId`) until it completes; retry a failed run with `socialseal_retry_brief_run`.
-6. If credits fall short, the response returns `upgrade_required` with nothing run: relay its message and `upgradeUrl`, offer the briefs that fit the current credits, and resend the same request with the same key after an upgrade.
+5. Poll `socialseal_get_brief_run` with the returned identity until it completes: the `runId` from `socialseal_start_brief_run`, or the `jobId` from `socialseal_generate_brief`. Retry a failed run with `socialseal_retry_brief_run` and its `runId`; it does not accept a `jobId`. A failed generation job has no retry: tell the user, and generate again with a new `idempotencyKey` only if they agree.
+6. If a run's outcome is uncertain (a timeout or a lost response), do not resend it automatically: a resend can queue a second generation. Check `socialseal_get_brief` for a new brief or version first, and ask the user before generating again.
+7. If credits fall short, the response returns `upgrade_required` with nothing run: relay its message and `upgradeUrl`, offer the briefs that fit the current credits, and resend the same request with the same key after an upgrade.
 
 Several briefs: quote and run each one under its own key.
 
@@ -133,7 +134,7 @@ Use the engine path for every new brief to retain evidence and version lineage, 
 
 ### Declared fallback: hand-written briefs
 
-Write a brief by hand only when the engine can't produce it: the brief tools are unavailable after host tool search, the quote or run fails again after one retry with the same key, credits stay short and the user declines an upgrade, the Study returns `missing_data` or has no `briefContext`, or the user asks for a hand-written brief. Start the answer with one line naming the reason, for example "Hand-written brief: the brief engine's quote failed twice." Label the document hand-written, list its evidence gaps, and leave out engine identities and versions. Offer to regenerate it through the engine once the blocker clears.
+Write a brief by hand only when the engine can't produce it: the brief tools are unavailable after host tool search, the quote fails twice, a run fails again after its retry, credits stay short and the user declines an upgrade, the Study returns `missing_data` or has no `briefContext`, or the user asks for a hand-written brief. Start the answer with one line naming the reason, for example "Hand-written brief: the brief engine's quote failed twice." Label the document hand-written, list its evidence gaps, and leave out engine identities and versions. Offer to regenerate it through the engine once the blocker clears.
 
 ## Stage 5: Prepare source clips and an editor handoff
 
