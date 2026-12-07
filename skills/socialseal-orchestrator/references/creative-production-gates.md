@@ -85,11 +85,14 @@ scope counts as a campaign segment. With several saved segments, use the best fi
 list the others as alternatives.
 
 **Say which segment.** Open the output with `Writing for: <segment> (source: user
-request, audience map, workspace note, or Strategy)`, adding `(hypothesis)` when its
-status is not confirmed, and carry the same line into the brief's
+request, audience map, workspace note, Strategy, or assumption)`, adding `(hypothesis)`
+when its status is not confirmed, and carry the same line into the brief's
 `brandContext.notes`. When the segment matches an excluded audience or contradicts a
 Strategy rule, flag it and propose a version that passes. With none saved, state the
-audience assumption in the same line.
+audience assumption in the same line, with source `assumption`. Without the connector
+(file mode), take the segment from the user's request or the supplied brand context,
+and say in the same line that the Strategy and workspace notes were not read. An edit
+to an existing brief, concept or plan keeps the audience it was written for.
 
 ## Use precise delivery states
 
